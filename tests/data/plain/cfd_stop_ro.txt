@@ -1,0 +1,8 @@
+Ținta (prețul la care ieși pe profit) e 438,49 EUR, iar stopul (prețul la care ieși pe pierdere) e 336,17 EUR.
+Cam 25 din 100 de scenarii simulate pe 1 an ating ținta înainte de stop; la derivă zero, cifra depinde aproape numai de unde ai pus ținta și stopul, iar în testul istoric nu a deosebit setup-urile care au atins ținta de cele oprite la stop.
+Poziția CFD: 3,4203 unități; marja folosită e cam 893 EUR (levier 1,4:1), adică 8,9% din capital.
+În medie, după costuri, tranzacția pierde cam 58 EUR (valoarea așteptată: media pe toate scenariile, la 1 an).
+Ca să ieși pe zero după costuri, ar fi nevoie ca cel puțin 43 din 100 de scenarii să atingă întâi ținta.
+Cel mai mare cost e finanțarea peste noapte (swap): cam 51 EUR pe tranzacție, în medie.
+Testul istoric nu acoperă unele șanse mici afișate, ca stopul în primele 10 zile (4 din 100); nu știm cât de bine sunt calibrate (la orizonturi lungi, cele mici au ieșit prea mici).
+Nu este sfat financiar: e un model statistic al prețurilor trecute, cu limitele descrise în „Despre și limite”.

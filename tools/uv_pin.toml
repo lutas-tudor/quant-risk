@@ -1,0 +1,23 @@
+# uv (Astral Software Inc., licență MIT sau Apache-2.0) — instalatorul de Python și de pachete pus în pachetul pentru
+# testeri de tools/make_dist.py, în program/uv/. NU e în Git: make_dist îl descarcă de la adresa de mai jos (versiune
+# fixată), verifică SHA-256 și OPREȘTE construirea la orice nepotrivire. Sumele arhivei = cele publicate de Astral
+# lângă arhivă (uv-x86_64-pc-windows-msvc.zip.sha256), verificate la 28.10.2026; licențele = fișierele din repo-ul uv
+# la aceeași etichetă. Schimbarea versiunii: toate adresele și sumele de aici, apoi o instalare curată de probă.
+
+version = "0.12.24"
+released = 2026-10-08
+
+[archive]
+url = "https://github.com/astral-sh/uv/releases/download/0.12.24/uv-x86_64-pc-windows-msvc.zip"
+sha256 = "7c38608c8a18ee137d748a1773053b07ec8f3a30fab49aebaa6f4e4efeceb019"
+member = "uv.exe"
+
+[[licenses]]
+name = "LICENSE-MIT"
+url = "https://raw.githubusercontent.com/astral-sh/uv/0.12.24/LICENSE-MIT"
+sha256 = "860e3d7a86b84e6a7012c7a635fc64df475cebc6cce34dfeb73a5982ec58176c"
+
+[[licenses]]
+name = "LICENSE-APACHE"
+url = "https://raw.githubusercontent.com/astral-sh/uv/0.12.24/LICENSE-APACHE"
+sha256 = "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"

@@ -1,0 +1,11 @@
+# Unelte de dezvoltare (teste, verificare statică), peste cerințele de rulare:
+#     .venv\Scripts\python -m pip install -r requirements-dev.txt
+-r requirements-lock.txt
+colorama==0.4.6
+iniconfig==2.3.1
+pluggy==1.7.0
+psutil==7.1.3  # tools/bench.py (misiunea 17, A13-37)
+pyflakes==4.0.3
+Pygments==2.21.0
+pytest==9.1.1
+ruff==0.17.4  # ruff check . (configurarea în pyproject.toml; misiunea 23)

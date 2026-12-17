@@ -1,0 +1,76 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+/data/
+*.parquet
+last_prompt.txt
+reports/
+*.sqlite
+instrument.toml
+
+# profile de broker: documentele sursă (PDF-uri) și datele reale importate rămân locale; în repo doar
+# șablonul, exemplul FICTIV și importatorii
+brokers/*/
+!brokers/_template/
+!brokers/example/
+!brokers/importers/
+!brokers/adapters/
+brokers/*/source/
+brokers/xtb/
+instrument.toml.bak*
+
+# rulări de verificare (tools/snapshot_run.py), copii de siguranță locale
+out/
+
+# pachetul de distribuție (tools/make_dist.py) și pachetele de feedback
+dist/
+feedback/
+logs/
+
+# misiunea 7.4: uv.exe vine doar în pachet (tools/make_dist.py, versiune fixată); Python-ul și cache-ul uv, raportul --doctor
+uv.exe
+/uv/
+.python/
+.uv-cache/
+/build_info.json
+doctor.txt
+
+# Misiunea 9: datele descărcate și fișierele intermediare ale validării (nu intră în git)
+/validation/data/
+/validation/work/
+!/validation/out/
+
+# Misiunea 20: PDF-urile XTB din care se construiește presetul (locale, nu intră în git și nici în pachet)
+docs_sursa_m20/
+
+# Misiunea 23: exportul public (tools/make_public.py) și plase de siguranță pentru fișiere care nu au ce căuta în git
+# (documentele brokerului oriunde ar fi copiate, baze de date, chei, variabile de mediu, copiile platform.toml)
+/public_export/
+*.pdf
+*.sqlite3
+*.db
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+platform.toml.bak*
+.ruff_cache/
+
+# Misiunea 33: repo-ul public — datele locale ale fiecărui utilizator nu intră într-un commit nici din greșeală
+# (mediile cu alt nume, cache-urile uneltelor, jurnalele, secretele Streamlit, profilele din folderul de date)
+.venv*/
+venv/
+.mypy_cache/
+.uv-cache*/
+*.log
+.coverage
+htmlcov/
+.streamlit/secrets.toml
+/brokers/*/platform.toml
+/browser/
+/run/

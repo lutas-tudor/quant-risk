@@ -1,0 +1,11 @@
+# ȘABLON: valorile pe care le VEZI în platforma brokerului (nu sunt în documente). Asistentul le completează.
+[confirmed]
+source = "DE COMPLETAT"               # ex. „văzut în platformă”
+date = 2000-01-01                     # DE COMPLETAT: data la care le-ai văzut
+# leverage_cfd = …                    DE COMPLETAT (ex. 5 = marja 20%)
+# margin_closeout_level = …           DE COMPLETAT (equity / marjă, fracție)
+# margin_warning_level = …            DE COMPLETAT (equity / marjă, fracție)
+
+# Reținerea la sursă pe dividendele ACȚIUNILOR REALE, pe țara emitentului, dacă nu e în documentele brokerului:
+# [dividend_withholding_shares]
+# DE = { rate = …, status = "documentat" | "presupus" | "neconfirmat", source = "DE COMPLETAT" }

@@ -1,0 +1,36 @@
+{
+ "events_total": 20305,
+ "workers": 10,
+ "per_event_seconds": {
+  "2000": {
+   "seconds": 1.686,
+   "estimated_hours": 1.19
+  },
+  "3000": {
+   "seconds": 2.501,
+   "estimated_hours": 1.76
+  },
+  "5000": {
+   "seconds": 4.345,
+   "estimated_hours": 3.06
+  }
+ },
+ "chosen_paths": 3000,
+ "subsample_needed": false,
+ "parallel_trial": {
+  "events": 400,
+  "paths": 5000,
+  "workers": 10,
+  "wall_seconds": 1135,
+  "seconds_per_event": 2.84,
+  "cpu": "Intel i7-1255U (2 nuclee P + 8 nuclee E, 12 fire, 15 W; 1,7 GHz sub sarcină completă)",
+  "note": "Prima estimare presupunea o eficiență paralelă de 80% față de un proces; pe acest procesor hibrid, limitat de putere, câștigul real cu 10 procese a fost ~1,5× față de un singur nucleu rapid. Alegerea s-a refăcut din măsurarea paralelă (tot din timp, nu din rezultate).",
+  "first_attempt": "oprită după 17 min: firele OpenBLAS (fără limită înaintea lui numpy) încetineau procesele ~4×"
+ },
+ "parallel_estimate_hours": {
+  "2000": 6.2,
+  "3000": 9.2,
+  "5000": 16.0
+ },
+ "chosen_rule": "cel mai mare din {2000, 3000, 5000} cu durata estimată paralel ≤ ~10 h"
+}

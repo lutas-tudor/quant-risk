@@ -1,0 +1,8 @@
+The target (the price where you take your profit) is 155.56 EUR; the stop (the price where you cut the loss) is 127.16 EUR.
+About 29 in 100 simulated scenarios over 1 year reach the target before the stop; at zero drift the figure depends almost only on where you put the target and the stop, and in the historical test it did not tell apart setups that hit the target from those stopped out.
+With zero drift (0% commission, spread unknown), any setup roughly breaks even on average: that comes from the model, not from the setup.
+To break even (0% commission, spread unknown), at least 30 in 100 scenarios would need to reach the target first.
+Real shares have no leverage, so there is no forced close-out by the broker.
+The historical test does not cover some small chances shown, such as the stop within the first 5 days (2 in 100); how well they are calibrated is unknown (at long horizons, small ones came out too small).
+The report has 1 warning that may mislead when reading the figures; it is at the top.
+This is not financial advice: it is a statistical model of past prices, with the limits described in “About and limits”.

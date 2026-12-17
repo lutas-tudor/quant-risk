@@ -1,0 +1,123 @@
+# EXAMPLE / EXEMPLU: the manifest of an invented preset for a fictitious broker ("exemplu"), not a real broker.
+# The program reads [preset], [age] and part of [margins] (see docs/PRESET_SCHEMA.md); the rest is for the people who
+# check or rebuild the preset.
+
+[preset]
+broker = "exemplu"
+entity = "EXEMPLU broker (invented)"
+client_category = "retail"
+country = "XX"
+extracted_on = 2026-05-06
+generator = "written by hand for the documentation"
+effective_from = 2026-05-02
+oldest_effective_from = 2026-03-15
+note = "EXAMPLE: invented values. A real preset is a snapshot of the broker's documents: dates matter."
+
+[age]
+note_after_days = 45
+warn_after_days = 120
+reference = "the newest valid_from (effective_from) among the documents"
+
+# One entry per source document, with the same key as in profile.toml. The sha256 of a real preset is the SHA-256 of
+# the PDF that was transcribed; empty here, because there is no PDF behind an invented example.
+[[documents]]
+key = "fees"
+file = "example-fees.pdf"
+title = "EXAMPLE fee table (invented)"
+effective_from = 2026-05-01
+retrieved_at = 2026-05-04
+extracted_on = 2026-05-06
+pages = 2
+sha256 = ""
+source_url = ""
+entity = "EXEMPLU broker (invented)"
+client_category = "retail"
+
+[[documents]]
+key = "stock_specs"
+file = "example-share-specs.pdf"
+title = "EXAMPLE share and ETF CFD specifications (invented)"
+effective_from = 2026-04-01
+retrieved_at = 2026-05-04
+extracted_on = 2026-05-06
+pages = 3
+sha256 = ""
+source_url = ""
+entity = "EXEMPLU broker (invented)"
+client_category = "retail"
+
+[[documents]]
+key = "stock_swaps"
+file = "example-share-swaps.pdf"
+title = "EXAMPLE share and ETF CFD swap table (invented)"
+effective_from = 2026-05-02
+retrieved_at = 2026-05-04
+extracted_on = 2026-05-06
+pages = 3
+sha256 = ""
+source_url = ""
+entity = "EXEMPLU broker (invented)"
+client_category = "retail"
+
+[[documents]]
+key = "cfd_specs"
+file = "example-index-specs.pdf"
+title = "EXAMPLE index CFD specifications (invented)"
+effective_from = 2026-04-01
+retrieved_at = 2026-05-04
+extracted_on = 2026-05-06
+pages = 1
+sha256 = ""
+source_url = ""
+entity = "EXEMPLU broker (invented)"
+client_category = "retail"
+
+[[documents]]
+key = "other_swaps"
+file = "example-index-swaps.pdf"
+title = "EXAMPLE index CFD swap table (invented)"
+effective_from = 2026-05-02
+retrieved_at = 2026-05-04
+extracted_on = 2026-05-06
+pages = 1
+sha256 = ""
+source_url = ""
+entity = "EXEMPLU broker (invented)"
+client_category = "retail"
+
+[[documents]]
+key = "margins"
+file = "example-margins.pdf"
+title = "EXAMPLE margin table (invented)"
+effective_from = 2026-03-15
+retrieved_at = 2026-05-04
+extracted_on = 2026-05-06
+pages = 3
+sha256 = ""
+source_url = ""
+entity = "EXEMPLU broker (invented)"
+client_category = "retail"
+
+[margins]
+status = "from the EXAMPLE margin table (invented, in force from 2026-03-15)"
+document = "margins"
+effective_from = 2026-03-15
+client_column = "retail clients (invented)"
+leverage_rule = "the printed ratio 1:r where the table prints one (index CFDs); 1 / margin for share and ETF CFDs"
+covered = 4
+missing_status = "missing: no margin for this instrument in the EXAMPLE margin table (invented)"
+missing = 1
+missing_symbols = ["EXEMPLU2.XX"]
+table_only = ["EXEMPLU7.XX"]
+table_only_note = "in the margin table, but without specifications in the preset: only in margins.csv"
+
+[margins.covered_by_category]
+"acțiuni" = 3
+indici = 1
+
+[extraction]
+instruments = 6
+cfd_specs_rows = 1
+margin_cfd_rows = 1
+margin_group_symbols = 4
+import_problems = []

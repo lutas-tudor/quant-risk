@@ -1,0 +1,13 @@
+# Excepțiile documentate ale scanerului de scurgeri (tools/leak_scan.py, misiunea 23).
+# Fiecare intrare: calea (glob, relativă la rădăcină), tipul constatării și motivul (obligatoriu, apare în raport).
+# Doar date FICTIVE cunoscute; o dată personală reală nu se pune aici, se scoate din fișier.
+
+[[allow]]
+path = "tests/test_m18_release.py"
+kind = "personal_path"
+reason = "nume fictive (Ion Popescu, Maria Ionescu) în testele sanitizer-ului și ale comenzilor cu spații"
+
+[[allow]]
+path = "tests/test_m74_install.py"
+kind = "secret"
+reason = "URL de proxy fictiv (utilizator și parolă de exemplu) în testul raportului --doctor (verifică tocmai că parola dispare)"

@@ -1,0 +1,2 @@
+symbol,category,underlying,nominal,pip_size,min_price_step,min_order_lots,lot_step,hours,spread,max_open_nominal,page,normalized,source
+EXEMPLU5,indici,EXAMPLE index (invented),EUR 3 per index point,1,0.5,0.5,0.5,07:30 - 21:30 Mon - Fri,Variable,EUR 750 000,1,,cfd_specs

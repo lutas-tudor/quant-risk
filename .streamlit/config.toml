@@ -1,0 +1,40 @@
+# Interfața locală (app.py): o temă luminoasă și una întunecată (urmează setarea sistemului; se schimbă din meniul ⋮
+# → Settings), culorile rapoartelor HTML, nimic trimis în afara calculatorului.
+
+[theme]
+font = "sans-serif"
+headingFont = "sans-serif"
+baseRadius = "small"
+showWidgetBorder = true
+# culorile modelelor din rapoarte: GBM albastru, bootstrap portocaliu, GARCH verde
+chartCategoricalColors = ["#2a78d6", "#d9822b", "#3a9a5b", "#7a6fb0", "#8c8c8c"]
+
+[theme.light]
+primaryColor = "#2a78d6"
+backgroundColor = "#fcfcfb"
+secondaryBackgroundColor = "#f1f1ee"
+textColor = "#1a1a1a"
+borderColor = "#dedcd6"
+linkColor = "#1f5fae"
+
+[theme.dark]
+primaryColor = "#6aa6ff"
+backgroundColor = "#15171b"
+secondaryBackgroundColor = "#23262c"
+textColor = "#e8e8e6"
+borderColor = "#3a3e46"
+linkColor = "#8ab8ff"
+
+[browser]
+# fără statistici de utilizare trimise către Streamlit (totul rămâne local)
+gatherUsageStats = false
+
+[client]
+# fără butonul „Deploy” (găzduire externă) și fără meniul pentru dezvoltatori: aplicația e strict locală
+toolbarMode = "minimal"
+
+[server]
+# aplicația ascultă doar pe calculatorul propriu
+address = "localhost"
+# fără întrebarea „Email:” din consolă la prima pornire (pe un calculator nou ar bloca pornirea)
+showEmailPrompt = false

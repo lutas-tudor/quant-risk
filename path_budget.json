@@ -1,0 +1,347 @@
+{
+ "measured_on": "2026-11-21",
+ "max_path": 259,
+ "parts": {
+  "package": {
+   "max": 58,
+   "top": [
+    {
+     "len": 58,
+     "path": "data\\runs\\20261121_012417_AAPL.US_f11506a0\\report_USD.html"
+    },
+    {
+     "len": 54,
+     "path": "data\\runs\\20261121_012417_AAPL.US_f11506a0\\report.html"
+    },
+    {
+     "len": 54,
+     "path": "program\\brokers\\adapters\\xtb\\preset_ro\\instruments.csv"
+    },
+    {
+     "len": 53,
+     "path": "data\\runs\\20261121_012153_SAP.DE_e0ce74d9\\report.html"
+    },
+    {
+     "len": 53,
+     "path": "data\\runs\\20261121_012417_AAPL.US_f11506a0\\prompt.txt"
+    },
+    {
+     "len": 53,
+     "path": "data\\runs\\20261121_012922__GDAXI_e32f1588\\report.html"
+    },
+    {
+     "len": 53,
+     "path": "data\\runs\\20261121_013041_SAP.DE_e0ce74d9\\report.html"
+    },
+    {
+     "len": 53,
+     "path": "program\\__pycache__\\backtest_universe.cpython-312.pyc"
+    },
+    {
+     "len": 53,
+     "path": "program\\__pycache__\\target_first_note.cpython-312.pyc"
+    },
+    {
+     "len": 52,
+     "path": "data\\runs\\20261121_012153_SAP.DE_e0ce74d9\\prompt.txt"
+    },
+    {
+     "len": 52,
+     "path": "data\\runs\\20261121_012417_AAPL.US_f11506a0\\args.json"
+    },
+    {
+     "len": 52,
+     "path": "data\\runs\\20261121_012922__GDAXI_e32f1588\\prompt.txt"
+    },
+    {
+     "len": 52,
+     "path": "data\\runs\\20261121_013041_SAP.DE_e0ce74d9\\prompt.txt"
+    },
+    {
+     "len": 52,
+     "path": "program\\__pycache__\\bootstrap_checks.cpython-312.pyc"
+    },
+    {
+     "len": 52,
+     "path": "program\\__pycache__\\display_currency.cpython-312.pyc"
+    },
+    {
+     "len": 52,
+     "path": "program\\__pycache__\\prompt_generator.cpython-312.pyc"
+    },
+    {
+     "len": 52,
+     "path": "program\\brokers\\adapters\\xtb\\preset_ro\\cfd_specs.csv"
+    },
+    {
+     "len": 51,
+     "path": "data\\runs\\20261121_012153_SAP.DE_e0ce74d9\\args.json"
+    },
+    {
+     "len": 51,
+     "path": "data\\runs\\20261121_012922__GDAXI_e32f1588\\args.json"
+    },
+    {
+     "len": 51,
+     "path": "data\\runs\\20261121_013041_SAP.DE_e0ce74d9\\args.json"
+    }
+   ]
+  },
+  "venv": {
+   "max": 133,
+   "top": [
+    {
+     "len": 133,
+     "path": "Lib\\site-packages\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\apps\\dashboard-seattle-weather\\streamlit_app.py"
+    },
+    {
+     "len": 131,
+     "path": "Lib\\site-packages\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\apps\\dashboard-feature-usage\\streamlit_app.py"
+    },
+    {
+     "len": 131,
+     "path": "Lib\\site-packages\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\apps\\dashboard-seattle-weather\\pyproject.toml"
+    },
+    {
+     "len": 129,
+     "path": "Lib\\site-packages\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\apps\\dashboard-feature-usage\\pyproject.toml"
+    },
+    {
+     "len": 129,
+     "path": "Lib\\site-packages\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\apps\\dashboard-stock-peers\\streamlit_app.py"
+    },
+    {
+     "len": 127,
+     "path": "Lib\\site-packages\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\apps\\dashboard-companies\\streamlit_app.py"
+    },
+    {
+     "len": 127,
+     "path": "Lib\\site-packages\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\apps\\dashboard-stock-peers\\pyproject.toml"
+    },
+    {
+     "len": 125,
+     "path": "Lib\\site-packages\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\apps\\dashboard-companies\\pyproject.toml"
+    },
+    {
+     "len": 125,
+     "path": "Lib\\site-packages\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\apps\\dashboard-compute\\streamlit_app.py"
+    },
+    {
+     "len": 125,
+     "path": "Lib\\site-packages\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\apps\\dashboard-metrics\\streamlit_app.py"
+    },
+    {
+     "len": 125,
+     "path": "Lib\\site-packages\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\themes\\configs\\financial-dashboard.toml"
+    },
+    {
+     "len": 124,
+     "path": "Lib\\site-packages\\statsmodels\\tsa\\vector_ar\\tests\\JMulTi_results\\macrodata_jmulti_cst_granger_causality_realcons_realgdp.txt"
+    },
+    {
+     "len": 124,
+     "path": "Lib\\site-packages\\statsmodels\\tsa\\vector_ar\\tests\\JMulTi_results\\macrodata_jmulti_cst_granger_causality_realcons_realinv.txt"
+    },
+    {
+     "len": 124,
+     "path": "Lib\\site-packages\\statsmodels\\tsa\\vector_ar\\tests\\JMulTi_results\\macrodata_jmulti_ncs_granger_causality_realcons_realgdp.txt"
+    },
+    {
+     "len": 124,
+     "path": "Lib\\site-packages\\statsmodels\\tsa\\vector_ar\\tests\\JMulTi_results\\macrodata_jmulti_ncs_granger_causality_realcons_realinv.txt"
+    },
+    {
+     "len": 123,
+     "path": "Lib\\site-packages\\statsmodels\\tsa\\vector_ar\\tests\\JMulTi_results\\macrodata_jmulti_cs_granger_causality_realcons_realgdp.txt"
+    },
+    {
+     "len": 123,
+     "path": "Lib\\site-packages\\statsmodels\\tsa\\vector_ar\\tests\\JMulTi_results\\macrodata_jmulti_cs_granger_causality_realcons_realinv.txt"
+    },
+    {
+     "len": 123,
+     "path": "Lib\\site-packages\\statsmodels\\tsa\\vector_ar\\tests\\JMulTi_results\\macrodata_jmulti_cst_granger_causality_realgdp_realinv.txt"
+    },
+    {
+     "len": 123,
+     "path": "Lib\\site-packages\\statsmodels\\tsa\\vector_ar\\tests\\JMulTi_results\\macrodata_jmulti_ct_granger_causality_realcons_realgdp.txt"
+    },
+    {
+     "len": 123,
+     "path": "Lib\\site-packages\\statsmodels\\tsa\\vector_ar\\tests\\JMulTi_results\\macrodata_jmulti_ct_granger_causality_realcons_realinv.txt"
+    }
+   ]
+  },
+  "uv_cache": {
+   "max": 143,
+   "top": [
+    {
+     "len": 143,
+     "path": "archive-v0\\fGSfuuehA0zDzkKn\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\apps\\dashboard-seattle-weather\\streamlit_app.py"
+    },
+    {
+     "len": 141,
+     "path": "archive-v0\\fGSfuuehA0zDzkKn\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\apps\\dashboard-feature-usage\\streamlit_app.py"
+    },
+    {
+     "len": 141,
+     "path": "archive-v0\\fGSfuuehA0zDzkKn\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\apps\\dashboard-seattle-weather\\pyproject.toml"
+    },
+    {
+     "len": 139,
+     "path": "archive-v0\\fGSfuuehA0zDzkKn\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\apps\\dashboard-feature-usage\\pyproject.toml"
+    },
+    {
+     "len": 139,
+     "path": "archive-v0\\fGSfuuehA0zDzkKn\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\apps\\dashboard-stock-peers\\streamlit_app.py"
+    },
+    {
+     "len": 137,
+     "path": "archive-v0\\fGSfuuehA0zDzkKn\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\apps\\dashboard-companies\\streamlit_app.py"
+    },
+    {
+     "len": 137,
+     "path": "archive-v0\\fGSfuuehA0zDzkKn\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\apps\\dashboard-stock-peers\\pyproject.toml"
+    },
+    {
+     "len": 135,
+     "path": "archive-v0\\fGSfuuehA0zDzkKn\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\apps\\dashboard-companies\\pyproject.toml"
+    },
+    {
+     "len": 135,
+     "path": "archive-v0\\fGSfuuehA0zDzkKn\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\apps\\dashboard-compute\\streamlit_app.py"
+    },
+    {
+     "len": 135,
+     "path": "archive-v0\\fGSfuuehA0zDzkKn\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\apps\\dashboard-metrics\\streamlit_app.py"
+    },
+    {
+     "len": 135,
+     "path": "archive-v0\\fGSfuuehA0zDzkKn\\streamlit\\.agents\\skills\\developing-with-streamlit\\assets\\templates\\themes\\configs\\financial-dashboard.toml"
+    },
+    {
+     "len": 134,
+     "path": "archive-v0\\DUr7AcetpApcRmVx\\statsmodels\\tsa\\vector_ar\\tests\\JMulTi_results\\macrodata_jmulti_cst_granger_causality_realcons_realgdp.txt"
+    },
+    {
+     "len": 134,
+     "path": "archive-v0\\DUr7AcetpApcRmVx\\statsmodels\\tsa\\vector_ar\\tests\\JMulTi_results\\macrodata_jmulti_cst_granger_causality_realcons_realinv.txt"
+    },
+    {
+     "len": 134,
+     "path": "archive-v0\\DUr7AcetpApcRmVx\\statsmodels\\tsa\\vector_ar\\tests\\JMulTi_results\\macrodata_jmulti_ncs_granger_causality_realcons_realgdp.txt"
+    },
+    {
+     "len": 134,
+     "path": "archive-v0\\DUr7AcetpApcRmVx\\statsmodels\\tsa\\vector_ar\\tests\\JMulTi_results\\macrodata_jmulti_ncs_granger_causality_realcons_realinv.txt"
+    },
+    {
+     "len": 133,
+     "path": "archive-v0\\DUr7AcetpApcRmVx\\statsmodels\\tsa\\vector_ar\\tests\\JMulTi_results\\macrodata_jmulti_cs_granger_causality_realcons_realgdp.txt"
+    },
+    {
+     "len": 133,
+     "path": "archive-v0\\DUr7AcetpApcRmVx\\statsmodels\\tsa\\vector_ar\\tests\\JMulTi_results\\macrodata_jmulti_cs_granger_causality_realcons_realinv.txt"
+    },
+    {
+     "len": 133,
+     "path": "archive-v0\\DUr7AcetpApcRmVx\\statsmodels\\tsa\\vector_ar\\tests\\JMulTi_results\\macrodata_jmulti_cst_granger_causality_realgdp_realinv.txt"
+    },
+    {
+     "len": 133,
+     "path": "archive-v0\\DUr7AcetpApcRmVx\\statsmodels\\tsa\\vector_ar\\tests\\JMulTi_results\\macrodata_jmulti_ct_granger_causality_realcons_realgdp.txt"
+    },
+    {
+     "len": 133,
+     "path": "archive-v0\\DUr7AcetpApcRmVx\\statsmodels\\tsa\\vector_ar\\tests\\JMulTi_results\\macrodata_jmulti_ct_granger_causality_realcons_realinv.txt"
+    }
+   ]
+  },
+  "python": {
+   "max": 134,
+   "top": [
+    {
+     "len": 134,
+     "path": "cpython-3.12.15-windows-x86_64-none\\Lib\\site-packages\\pip\\_internal\\resolution\\resolvelib\\__pycache__\\found_candidates.cpython-312.pyc"
+    },
+    {
+     "len": 133,
+     "path": "cpython-3.12.15-windows-x86_64-none\\Lib\\site-packages\\pip\\_vendor\\pyproject_hooks\\_in_process\\__pycache__\\_in_process.cpython-312.pyc"
+    },
+    {
+     "len": 131,
+     "path": "cpython-3.12-windows-x86_64-none\\Lib\\site-packages\\pip\\_internal\\resolution\\resolvelib\\__pycache__\\found_candidates.cpython-312.pyc"
+    },
+    {
+     "len": 131,
+     "path": "cpython-3.12.15-windows-x86_64-none\\Lib\\site-packages\\pip\\_vendor\\urllib3\\contrib\\emscripten\\__pycache__\\connection.cpython-312.pyc"
+    },
+    {
+     "len": 130,
+     "path": "cpython-3.12-windows-x86_64-none\\Lib\\site-packages\\pip\\_vendor\\pyproject_hooks\\_in_process\\__pycache__\\_in_process.cpython-312.pyc"
+    },
+    {
+     "len": 130,
+     "path": "cpython-3.12.15-windows-x86_64-none\\Lib\\site-packages\\pip\\_internal\\operations\\build\\__pycache__\\metadata_editable.cpython-312.pyc"
+    },
+    {
+     "len": 130,
+     "path": "cpython-3.12.15-windows-x86_64-none\\Lib\\site-packages\\pip\\_internal\\resolution\\resolvelib\\__pycache__\\requirements.cpython-312.pyc"
+    },
+    {
+     "len": 130,
+     "path": "cpython-3.12.15-windows-x86_64-none\\Lib\\site-packages\\pip\\_vendor\\pyproject_hooks\\_in_process\\__pycache__\\__init__.cpython-312.pyc"
+    },
+    {
+     "len": 129,
+     "path": "cpython-3.12.15-windows-x86_64-none\\Lib\\site-packages\\pip\\_vendor\\urllib3\\contrib\\emscripten\\__pycache__\\__init__.cpython-312.pyc"
+    },
+    {
+     "len": 129,
+     "path": "cpython-3.12.15-windows-x86_64-none\\Lib\\site-packages\\pip\\_vendor\\urllib3\\contrib\\emscripten\\__pycache__\\response.cpython-312.pyc"
+    },
+    {
+     "len": 128,
+     "path": "cpython-3.12-windows-x86_64-none\\Lib\\site-packages\\pip\\_vendor\\urllib3\\contrib\\emscripten\\__pycache__\\connection.cpython-312.pyc"
+    },
+    {
+     "len": 128,
+     "path": "cpython-3.12.15-windows-x86_64-none\\Lib\\site-packages\\pip\\_internal\\resolution\\resolvelib\\__pycache__\\candidates.cpython-312.pyc"
+    },
+    {
+     "len": 128,
+     "path": "cpython-3.12.15-windows-x86_64-none\\Lib\\site-packages\\pip\\_vendor\\urllib3\\contrib\\emscripten\\__pycache__\\request.cpython-312.pyc"
+    },
+    {
+     "len": 127,
+     "path": "cpython-3.12-windows-x86_64-none\\Lib\\site-packages\\pip\\_internal\\operations\\build\\__pycache__\\metadata_editable.cpython-312.pyc"
+    },
+    {
+     "len": 127,
+     "path": "cpython-3.12-windows-x86_64-none\\Lib\\site-packages\\pip\\_internal\\resolution\\resolvelib\\__pycache__\\requirements.cpython-312.pyc"
+    },
+    {
+     "len": 127,
+     "path": "cpython-3.12-windows-x86_64-none\\Lib\\site-packages\\pip\\_vendor\\pyproject_hooks\\_in_process\\__pycache__\\__init__.cpython-312.pyc"
+    },
+    {
+     "len": 127,
+     "path": "cpython-3.12.15-windows-x86_64-none\\Lib\\site-packages\\pip\\_internal\\operations\\build\\__pycache__\\wheel_editable.cpython-312.pyc"
+    },
+    {
+     "len": 126,
+     "path": "cpython-3.12-windows-x86_64-none\\Lib\\site-packages\\pip\\_vendor\\urllib3\\contrib\\emscripten\\__pycache__\\__init__.cpython-312.pyc"
+    },
+    {
+     "len": 126,
+     "path": "cpython-3.12-windows-x86_64-none\\Lib\\site-packages\\pip\\_vendor\\urllib3\\contrib\\emscripten\\__pycache__\\response.cpython-312.pyc"
+    },
+    {
+     "len": 126,
+     "path": "cpython-3.12.15-windows-x86_64-none\\Lib\\site-packages\\pip\\_internal\\operations\\build\\__pycache__\\build_tracker.cpython-312.pyc"
+    }
+   ]
+  }
+ },
+ "lock_sha256": "b79b4eb04a221269dc51990eb0ee9b6cdaa317987d167a1fc623aae1d91fc52f"
+}

@@ -1,0 +1,19 @@
+﻿quant_risk 0.9.5 — calculator de risc pentru setup-uri de tranzacționare; rulează pe calculatorul tău și nu e sfat financiar.
+DEZARHIVARE: „Extrage tot” cu destinația C:\ (apare C:\quant_risk); un folder adânc (OneDrive, nume lung) poate depăși limita Windows de 260 de caractere.
+PORNIRE: dublu-click pe START_AICI.bat. Prima dată instalează Python și pachetele (de obicei 2–10 minute, cu internet), în %LOCALAPPDATA%\qr.
+Dacă apare „Windows a protejat computerul”: apasă „Mai multe informații”, apoi „Rulează oricum”.
+Apoi aplicația se deschide în browser: alegi limba (română / engleză) și urmezi asistentul (brokerul tău sau doar demo-ul).
+Deocamdată calculele reale merg doar cu cont în EUR; în alte monede poți rula demo-ul.
+Oprire: închide fereastra neagră de comandă (sau fereastra aplicației, dacă ai pornit din scurtătura „quant_risk”, pe care o creezi din Setări → Scurtături). Datele tale rămân în folderul „data” de lângă START_AICI.bat. Dezinstalare: șterge acest folder și %LOCALAPPDATA%\qr.
+Ceva nu merge? În acest folder scrie cmd în bara de adrese, Enter, apoi: START_AICI.bat --doctor (scrie doctor.txt).
+Ajutor și feedback: GitHub → quant-risk → Issues. Ghidul complet: program\GHID_TESTER.md. Windows 10 și 11.
+
+quant_risk 0.9.5 — a risk calculator for trade setups; it runs on your computer and it is not financial advice.
+EXTRACT: "Extract All" with the destination C:\ (you get C:\quant_risk); a deep folder (OneDrive, a long name) can go over the Windows limit of 260 characters.
+START: double-click START_AICI.bat ("start here"). The first time it installs Python and the packages (usually 2–10 minutes, needs internet), in %LOCALAPPDATA%\qr.
+If "Windows protected your PC" appears: press "More info", then "Run anyway".
+The app then opens in your browser: choose the language (Romanian / English) and follow the wizard (your broker or demo only).
+For now, real calculations work only with an EUR account; in other currencies you can run the demo.
+To stop: close the black command window (or the app window, if you started from the "quant_risk" shortcut, which you create in Settings > Shortcuts). Your data stays in the "data" folder next to START_AICI.bat. To uninstall: delete this folder and %LOCALAPPDATA%\qr.
+Something wrong? In this folder type cmd in the address bar, press Enter, then: START_AICI.bat --doctor (writes doctor.txt).
+Help and feedback: GitHub → quant-risk → Issues. Full guide: program\GHID_TESTER.en.md. Windows 10 and 11.

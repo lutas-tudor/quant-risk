@@ -1,0 +1,146 @@
+# EXAMPLE / EXEMPLU: invented values for a fictitious broker ("exemplu"), not a real broker and not real costs.
+# The format is described in docs/PRESET_SCHEMA.md. All percentages are FRACTIONS (0.0025 = 0.25%);
+# a negative swap is a cost (the broker's sign). Amounts (min, min_above, monthly_free_turnover) are in the account
+# currency.
+
+[profile]
+name = "exemplu"
+display_name = "EXEMPLU broker (invented example)"
+account_currency = "EUR"
+valid_from = 2026-05-02
+retrieved_at = 2026-05-04
+source = "EXAMPLE preset written by hand for the documentation: invented values (see [[documents]])"
+notes = "EXAMPLE: invented values. The margin warning and the forced close-out are confirmed from the account."
+
+# Commission per instrument kind. Below monthly_free_turnover the pct / min apply; above it pct_above / min_above,
+# only on the part above the allowance.
+[commission.cfd]
+pct = 0.0
+min = 0.0
+document = "fees"
+
+[commission.shares]
+pct = 0.0
+min = 0.0
+monthly_free_turnover = 45000.0
+pct_above = 0.0011
+min_above = 4.0
+document = "fees"
+
+[commission.etf]
+pct = 0.0
+min = 0.0
+monthly_free_turnover = 45000.0
+pct_above = 0.0011
+min_above = 4.0
+document = "fees"
+
+# Currency conversion fee, only when the instrument currency differs from the account currency:
+# on = "pnl" (on the result of the trade) or "value" (on the value of each buy and sell).
+[fx_fee.cfd]
+pct = 0.0085
+on = "pnl"
+document = "fees"
+
+[fx_fee.shares]
+pct = 0.0085
+on = "value"
+document = "fees"
+
+[fx_fee.etf]
+pct = 0.0085
+on = "value"
+document = "fees"
+
+# Only for CFDs that are NOT in instruments.csv.
+[defaults.cfd]
+spread_floor_pct = 0.0018
+
+[swap]
+convention = "business"
+triple_day = "wed"
+short_never_positive = true
+
+[[documents]]
+key = "fees"
+title = "EXAMPLE fee table (invented)"
+valid_from = 2026-05-01
+retrieved_at = 2026-05-04
+source = "example-fees.pdf"
+source_url = ""
+entity = "EXEMPLU broker (invented)"
+client_category = "retail"
+extracted_on = 2026-05-06
+
+[[documents]]
+key = "stock_specs"
+title = "EXAMPLE share and ETF CFD specifications (invented)"
+valid_from = 2026-04-01
+retrieved_at = 2026-05-04
+source = "example-share-specs.pdf"
+source_url = ""
+entity = "EXEMPLU broker (invented)"
+client_category = "retail"
+extracted_on = 2026-05-06
+
+[[documents]]
+key = "stock_swaps"
+title = "EXAMPLE share and ETF CFD swap table (invented)"
+valid_from = 2026-05-02
+retrieved_at = 2026-05-04
+source = "example-share-swaps.pdf"
+source_url = ""
+entity = "EXEMPLU broker (invented)"
+client_category = "retail"
+extracted_on = 2026-05-06
+
+[[documents]]
+key = "cfd_specs"
+title = "EXAMPLE index CFD specifications (invented)"
+valid_from = 2026-04-01
+retrieved_at = 2026-05-04
+source = "example-index-specs.pdf"
+source_url = ""
+entity = "EXEMPLU broker (invented)"
+client_category = "retail"
+extracted_on = 2026-05-06
+
+[[documents]]
+key = "other_swaps"
+title = "EXAMPLE index CFD swap table (invented)"
+valid_from = 2026-05-02
+retrieved_at = 2026-05-04
+source = "example-index-swaps.pdf"
+source_url = ""
+entity = "EXEMPLU broker (invented)"
+client_category = "retail"
+extracted_on = 2026-05-06
+
+[[documents]]
+key = "margins"
+title = "EXAMPLE margin table (invented)"
+valid_from = 2026-03-15
+retrieved_at = 2026-05-04
+source = "example-margins.pdf"
+source_url = ""
+entity = "EXEMPLU broker (invented)"
+client_category = "retail"
+extracted_on = 2026-05-06
+
+# A local tax, matched by symbol suffix (or by country with countries = [...]).
+[[taxes]]
+name = "EXAMPLE purchase levy on .XX shares (invented)"
+suffixes = [".XX"]
+kinds = ["shares", "etf"]
+side = "buy"
+pct = 0.0012
+condition = "EXAMPLE condition that the program cannot check (invented)"
+document = "fees"
+
+# The share of the dividend equivalent kept by the broker on long CFDs (here: every share CFD).
+[[dividend_tax]]
+name = "EXAMPLE withholding on share CFDs (invented)"
+kinds = ["cfd"]
+categories = ["acțiuni"]
+rate = 0.22
+document = "fees"

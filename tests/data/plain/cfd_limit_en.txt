@@ -1,0 +1,8 @@
+The target (the price where you take your profit) is 438.49 EUR; the stop (the price where you cut the loss) is 328.87 EUR.
+About 17 in 100 simulated scenarios over 1 year reach the target before the stop; at zero drift the figure depends almost only on where you put the target and the stop, and in the historical test it did not tell apart setups that hit the target from those stopped out.
+The CFD position: 3.9108 units; the margin used is about 990 EUR (1.4:1 leverage), that is 9.9% of the capital.
+On average, after costs, the trade loses about 74 EUR (the expected value: the average over all scenarios, at 1 year).
+To break even after costs, at least 37 in 100 scenarios would need to reach the target first.
+The largest cost is overnight financing (swap): about 56 EUR per trade on average.
+The historical test does not cover some small chances shown, such as the stop within the first 5 days (1 in 100); how well they are calibrated is unknown (at long horizons, small ones came out too small).
+This is not financial advice: it is a statistical model of past prices, with the limits described in “About and limits”.

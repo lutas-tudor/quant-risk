@@ -1,0 +1,23 @@
+# Nucleul: risk_engine, prompt_generator, data_manager
+numpy>=1.26
+pandas>=2.0
+quantstats>=0.0.83
+pyperclip>=1.8
+pyarrow>=14.0            # cache Parquet
+yfinance>=0.2.40         # sursa principală de date (gratuit)
+
+# Interfața grafică (main.py); trage și pywebview (folosește WebView2 pe Windows)
+lightweight-charts>=2.1
+
+# Simulări și raport (analyze.py)
+arch>=7.0             # GJR-GARCH
+matplotlib>=3.8       # grafice în raportul HTML
+
+# Importatorii de profile de broker (brokers/importers): PDF-urile XTB, fișiere Excel
+pdfplumber>=0.11      # python -m brokers.importers.xtb_pdf
+openpyxl>=3.1         # Excel în python -m brokers.importers.generic_csv
+
+# Interfața locală (app.py, run_app.bat)
+streamlit>=1.66       # versiunea verificată (st.iframe)
+
+# Testele și verificarea statică: requirements-dev.txt (versiuni fixate)

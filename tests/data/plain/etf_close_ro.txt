@@ -1,0 +1,8 @@
+Ținta (prețul la care ieși pe profit) e 155,56 EUR, iar stopul (prețul la care ieși pe pierdere) e 127,16 EUR.
+Cam 29 din 100 de scenarii simulate pe 1 an ating ținta înainte de stop; la derivă zero, cifra depinde aproape numai de unde ai pus ținta și stopul, iar în testul istoric nu a deosebit setup-urile care au atins ținta de cele oprite la stop.
+Cu deriva zero (comision 0%, spread necunoscut), orice setup iese în medie aproape pe zero: așa e construit modelul, nu o concluzie despre setup.
+Ca să ieși pe zero (comision 0%, spread necunoscut), ar fi nevoie ca cel puțin 30 din 100 de scenarii să atingă întâi ținta.
+La acțiuni reale nu există levier, deci nici închidere forțată de către broker.
+Testul istoric nu acoperă unele șanse mici afișate, ca stopul în primele 5 zile (2 din 100); nu știm cât de bine sunt calibrate (la orizonturi lungi, cele mici au ieșit prea mici).
+Raportul are un avertisment care poate înșela la citirea cifrelor; e la începutul lui.
+Nu este sfat financiar: e un model statistic al prețurilor trecute, cu limitele descrise în „Despre și limite”.

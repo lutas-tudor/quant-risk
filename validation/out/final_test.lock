@@ -1,0 +1,11 @@
+{
+ "evaluations": [
+  {
+   "evaluated_at": "2026-10-30T09:43:43",
+   "git_head": "e6fd35c",
+   "predictions": "cb3f739a2ec427f90a8ffcec80b05afa88613b73d50fae247da2af5dc98b2f6e",
+   "completed": true,
+   "completed_at": "2026-10-30T09:44:58"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+# ȘABLON de profil de broker — fără valorile vreunui broker real. Nu se încarcă așa cum e (are câmpuri „DE COMPLETAT”).
+# Cel mai simplu: rulează asistentul, care îl copiază în brokers/<numele_tău>/ și întreabă ce lipsește:
+#     .\run_python.bat profile_wizard.py   (din folderul program; dintr-o clonă git, din folderul repo-ului)
+# Toate procentele sunt FRACȚII: 0.003 = 0,3%. Exemplu complet, cu date fictive: brokers/example/profile.toml.
+
+[profile]
+name = "DE COMPLETAT"                 # numele directorului (ex. brokerul_meu)
+display_name = "DE COMPLETAT"         # numele afișat în rapoarte
+account_currency = "DE COMPLETAT"     # ex. EUR (sumele se calculează pentru un cont în EUR)
+valid_from = 2000-01-01               # DE COMPLETAT: data de la care sunt valabile tarifele
+retrieved_at = 2000-01-01             # DE COMPLETAT: când ai luat datele din documentele brokerului
+source = "DE COMPLETAT"               # de unde vin datele (ex. „tabelul de comisioane, versiunea …”)
+
+# [commission.shares] / [commission.etf] / [commission.cfd]: pct = …, min = …   (DE COMPLETAT)
+# [fx_fee]: shares / etf / cfd = { pct = …, on = "value" | "pnl" }              (DE COMPLETAT)
+# [defaults.cfd]: spread_floor_pct = …                                           (DE COMPLETAT)
+# [defaults.cfd]: quantity_step = …   pasul cantității (ex. 0.01), opțional: fără el se presupune 0.0001
+# [swap], [[documents]], [[taxes]], [[dividend_tax]], [dividends]: vezi brokers/example/profile.toml.

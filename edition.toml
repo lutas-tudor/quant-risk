@@ -1,0 +1,5 @@
+# quant_risk edition marker. This file exists only in the public repository (tools/make_public.py copies it
+# from public/); without it the program is the pilot edition. In the public edition the feedback pack has no
+# channel: the messages say "open an issue and describe what you did, without the feedback pack" (the
+# <key>__public variants in locales/).
+edition = "public"

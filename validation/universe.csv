@@ -1,0 +1,105 @@
+symbol,kind,region,name
+AAPL,stock,US,Apple
+MSFT,stock,US,Microsoft
+AMZN,stock,US,Amazon
+GOOGL,stock,US,Alphabet
+NVDA,stock,US,Nvidia
+ADBE,stock,US,Adobe
+JPM,stock,US,JPMorgan Chase
+BAC,stock,US,Bank of America
+WFC,stock,US,Wells Fargo
+C,stock,US,Citigroup
+GS,stock,US,Goldman Sachs
+MS,stock,US,Morgan Stanley
+JNJ,stock,US,Johnson & Johnson
+PFE,stock,US,Pfizer
+MRK,stock,US,Merck & Co
+ABT,stock,US,Abbott Laboratories
+UNH,stock,US,UnitedHealth
+LLY,stock,US,Eli Lilly
+PG,stock,US,Procter & Gamble
+KO,stock,US,Coca-Cola
+PEP,stock,US,PepsiCo
+WMT,stock,US,Walmart
+COST,stock,US,Costco
+HD,stock,US,Home Depot
+MCD,stock,US,McDonald's
+NKE,stock,US,Nike
+DIS,stock,US,Walt Disney
+XOM,stock,US,Exxon Mobil
+CVX,stock,US,Chevron
+CAT,stock,US,Caterpillar
+BA,stock,US,Boeing
+HON,stock,US,Honeywell
+MMM,stock,US,3M
+IBM,stock,US,IBM
+INTC,stock,US,Intel
+CSCO,stock,US,Cisco
+ORCL,stock,US,Oracle
+T,stock,US,AT&T
+VZ,stock,US,Verizon
+V,stock,US,Visa
+MA,stock,US,Mastercard
+AMGN,stock,US,Amgen
+SAP.DE,stock,EU,SAP
+SIE.DE,stock,EU,Siemens
+ALV.DE,stock,EU,Allianz
+BAS.DE,stock,EU,BASF
+BAYN.DE,stock,EU,Bayer
+DTE.DE,stock,EU,Deutsche Telekom
+MBG.DE,stock,EU,Mercedes-Benz Group
+BMW.DE,stock,EU,BMW
+MUV2.DE,stock,EU,Munich Re
+DBK.DE,stock,EU,Deutsche Bank
+ASML.AS,stock,EU,ASML
+INGA.AS,stock,EU,ING
+PHIA.AS,stock,EU,Philips
+AD.AS,stock,EU,Ahold Delhaize
+MC.PA,stock,EU,LVMH
+OR.PA,stock,EU,L'Oreal
+SAN.PA,stock,EU,Sanofi
+TTE.PA,stock,EU,TotalEnergies
+AIR.PA,stock,EU,Airbus
+BNP.PA,stock,EU,BNP Paribas
+NESN.SW,stock,EU,Nestle
+NOVN.SW,stock,EU,Novartis
+ROG.SW,stock,EU,Roche
+ABBN.SW,stock,EU,ABB
+ITX.MC,stock,EU,Inditex
+SAN.MC,stock,EU,Banco Santander
+IBE.MC,stock,EU,Iberdrola
+ENEL.MI,stock,EU,Enel
+ISP.MI,stock,EU,Intesa Sanpaolo
+ENI.MI,stock,EU,Eni
+SPY,etf,US,SPDR S&P 500
+QQQ,etf,US,Invesco QQQ
+IWM,etf,US,iShares Russell 2000
+DIA,etf,US,SPDR Dow Jones Industrial Average
+MDY,etf,US,SPDR S&P MidCap 400
+EFA,etf,US,iShares MSCI EAFE
+EEM,etf,US,iShares MSCI Emerging Markets
+VTI,etf,US,Vanguard Total Stock Market
+VEA,etf,US,Vanguard FTSE Developed Markets
+VWO,etf,US,Vanguard FTSE Emerging Markets
+TLT,etf,US,iShares 20+ Year Treasury Bond
+IEF,etf,US,iShares 7-10 Year Treasury Bond
+SHY,etf,US,iShares 1-3 Year Treasury Bond
+LQD,etf,US,iShares iBoxx Investment Grade Corporate Bond
+HYG,etf,US,iShares iBoxx High Yield Corporate Bond
+AGG,etf,US,iShares Core US Aggregate Bond
+GLD,etf,US,SPDR Gold Shares
+SLV,etf,US,iShares Silver Trust
+XLE,etf,US,Energy Select Sector SPDR
+XLF,etf,US,Financial Select Sector SPDR
+XLK,etf,US,Technology Select Sector SPDR
+XLV,etf,US,Health Care Select Sector SPDR
+XLY,etf,US,Consumer Discretionary Select Sector SPDR
+XLP,etf,US,Consumer Staples Select Sector SPDR
+XLI,etf,US,Industrial Select Sector SPDR
+XLU,etf,US,Utilities Select Sector SPDR
+XLB,etf,US,Materials Select Sector SPDR
+VNQ,etf,US,Vanguard Real Estate
+EWJ,etf,US,iShares MSCI Japan
+EWZ,etf,US,iShares MSCI Brazil
+EUNL.DE,etf,EU,iShares Core MSCI World UCITS
+EXS1.DE,etf,EU,iShares Core DAX UCITS

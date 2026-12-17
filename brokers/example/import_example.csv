@@ -1,0 +1,4 @@
+Instrument;Denumire;Monedă;Valoare minimă;Markup în spread;Swap long (%/zi);Swap short (%/zi);Vânzare în lipsă;Program
+SAP.DE;EXEMPLU fictiv A;EUR;15 EUR;0,15%;-0,03100%;-0,00900%;Da;08:15 - 16:45
+AAPL.US;EXEMPLU fictiv B;USD;15 USD;0,15%;-0,05800%;-0,01200%;Da;14:45 - 21:15
+MC.FR;EXEMPLU fictiv C;EUR;15 EUR;0,15%;-0,02800%;-0,01000%;Nu;08:15 - 16:45

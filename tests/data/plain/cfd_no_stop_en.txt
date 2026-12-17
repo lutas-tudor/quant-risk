@@ -1,0 +1,8 @@
+The target (the price where you take your profit) is 438.49 EUR; there is no stop.
+The CFD position: 13.6833 units; the margin used is about 3,571 EUR (1.4:1 leverage), that is 35.7% of the capital.
+On average, after costs, the trade loses about 417 EUR (the expected value: the average over all scenarios, at 1 year).
+To cover the average costs over 1 year, the price would need to rise by about 9%.
+The largest cost is overnight financing (swap): about 453 EUR per trade on average.
+The report has 2 warnings that may mislead when reading the figures; they are at the top.
+Without a stop, the loss is not capped by a level, and the position cannot be sized by risk.
+This is not financial advice: it is a statistical model of past prices, with the limits described in “About and limits”.

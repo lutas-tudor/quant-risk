@@ -1,0 +1,22 @@
+# Etichetele XTB pentru termenii generici ai programului (misiunea 17): cum numește platforma brokerului nivelul de
+# marjă, avertizarea de marjă, închiderea forțată și acțiunile reale. Un câmp gol = eticheta nu e cunoscută: programul
+# folosește termenul lui generic (așa e livrat acest fișier). Fișierul nu conține date din documentele XTB.
+#
+# The XTB labels for the program's generic terms. An empty field = the label is not known: the program uses its
+# generic term (this is how the file is shipped). If you want the reports to use your platform's wording, write the
+# labels you see in your own platform, in its language, and in "source" where and when you saw them. Priority:
+# platform.toml of the profile > profile.toml > this file.
+
+[labels.ro]
+source = ""
+margin_level = ""
+margin_call = ""
+stop_out = ""
+real_shares = ""
+
+[labels.en]
+source = ""
+margin_level = ""
+margin_call = ""
+stop_out = ""
+real_shares = ""

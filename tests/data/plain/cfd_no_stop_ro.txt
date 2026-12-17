@@ -1,0 +1,8 @@
+Ținta (prețul la care ieși pe profit) e 438,49 EUR; nu ai stop.
+Poziția CFD: 13,6833 unități; marja folosită e cam 3.571 EUR (levier 1,4:1), adică 35,7% din capital.
+În medie, după costuri, tranzacția pierde cam 417 EUR (valoarea așteptată: media pe toate scenariile, la 1 an).
+Ca să acopere costurile medii pe 1 an, ar fi nevoie ca prețul să crească cu cam 9%.
+Cel mai mare cost e finanțarea peste noapte (swap): cam 453 EUR pe tranzacție, în medie.
+Raportul are 2 avertismente care pot înșela la citirea cifrelor; sunt la începutul lui.
+Fără stop, pierderea nu e limitată de un nivel, iar poziția nu se poate dimensiona după risc.
+Nu este sfat financiar: e un model statistic al prețurilor trecute, cu limitele descrise în „Despre și limite”.

@@ -1,0 +1,176 @@
+{
+ "set": "principal",
+ "n_events": 7952,
+ "n_predicted": 7952,
+ "missing": 0,
+ "n_instruments": 103,
+ "vol_terciles": [
+  0.20304694659779157,
+  0.2659684066422052
+ ],
+ "censored": {
+  "H60": 189,
+  "H120": 380,
+  "H250": 810
+ },
+ "skipped_models": {
+  "bootstrap": 0,
+  "garch": 1381,
+  "gbm": 0
+ },
+ "verdicts": {
+  "w1_zero|close|bootstrap": {
+   "abatere mică": 15,
+   "supraestimează": 8,
+   "în limite": 1
+  },
+  "w1_zero|close|garch": {
+   "abatere mică": 19,
+   "supraestimează": 4,
+   "în limite": 1
+  },
+  "w1_zero|close|gbm": {
+   "supraestimează": 16,
+   "abatere mică": 7,
+   "în limite": 1
+  },
+  "w1_zero|close|median": {
+   "supraestimează": 14,
+   "abatere mică": 9,
+   "în limite": 1
+  },
+  "w1_zero|intraday|bootstrap": {
+   "abatere mică": 18,
+   "supraestimează": 5,
+   "în limite": 1
+  },
+  "w1_zero|intraday|garch": {
+   "abatere mică": 23,
+   "în limite": 1
+  },
+  "w1_zero|intraday|gbm": {
+   "supraestimează": 12,
+   "abatere mică": 11,
+   "în limite": 1
+  },
+  "w1_zero|intraday|median": {
+   "abatere mică": 16,
+   "supraestimează": 7,
+   "în limite": 1
+  },
+  "w3_zero|close|bootstrap": {
+   "supraestimează": 14,
+   "abatere mică": 9,
+   "în limite": 1
+  },
+  "w3_zero|close|garch": {
+   "abatere mică": 14,
+   "supraestimează": 10
+  },
+  "w3_zero|close|gbm": {
+   "supraestimează": 19,
+   "abatere mică": 4,
+   "în limite": 1
+  },
+  "w3_zero|close|median": {
+   "supraestimează": 17,
+   "abatere mică": 6,
+   "în limite": 1
+  },
+  "w3_zero|intraday|bootstrap": {
+   "supraestimează": 13,
+   "abatere mică": 10,
+   "în limite": 1
+  },
+  "w3_zero|intraday|garch": {
+   "abatere mică": 18,
+   "supraestimează": 6
+  },
+  "w3_zero|intraday|gbm": {
+   "supraestimează": 15,
+   "abatere mică": 8,
+   "în limite": 1
+  },
+  "w3_zero|intraday|median": {
+   "supraestimează": 13,
+   "abatere mică": 10,
+   "în limite": 1
+  },
+  "w5_historical|close|bootstrap": {
+   "abatere mică": 16,
+   "în limite": 7,
+   "subestimează": 1
+  },
+  "w5_historical|close|garch": {
+   "abatere mică": 18,
+   "în limite": 6
+  },
+  "w5_historical|close|gbm": {
+   "abatere mică": 14,
+   "în limite": 9,
+   "subestimează": 1
+  },
+  "w5_historical|close|median": {
+   "în limite": 14,
+   "abatere mică": 9,
+   "subestimează": 1
+  },
+  "w5_historical|intraday|bootstrap": {
+   "abatere mică": 13,
+   "în limite": 10,
+   "subestimează": 1
+  },
+  "w5_historical|intraday|garch": {
+   "abatere mică": 20,
+   "în limite": 4
+  },
+  "w5_historical|intraday|gbm": {
+   "abatere mică": 15,
+   "în limite": 8,
+   "subestimează": 1
+  },
+  "w5_historical|intraday|median": {
+   "în limite": 12,
+   "abatere mică": 11,
+   "subestimează": 1
+  },
+  "w5_zero|close|bootstrap": {
+   "abatere mică": 12,
+   "supraestimează": 11,
+   "în limite": 1
+  },
+  "w5_zero|close|garch": {
+   "abatere mică": 16,
+   "supraestimează": 8
+  },
+  "w5_zero|close|gbm": {
+   "supraestimează": 19,
+   "abatere mică": 4,
+   "în limite": 1
+  },
+  "w5_zero|close|median": {
+   "supraestimează": 15,
+   "abatere mică": 8,
+   "în limite": 1
+  },
+  "w5_zero|intraday|bootstrap": {
+   "abatere mică": 12,
+   "supraestimează": 11,
+   "în limite": 1
+  },
+  "w5_zero|intraday|garch": {
+   "abatere mică": 18,
+   "supraestimează": 6
+  },
+  "w5_zero|intraday|gbm": {
+   "supraestimează": 15,
+   "abatere mică": 9
+  },
+  "w5_zero|intraday|median": {
+   "supraestimează": 13,
+   "abatere mică": 10,
+   "în limite": 1
+  }
+ },
+ "tail_depth": 0.15
+}

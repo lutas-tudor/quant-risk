@@ -1,0 +1,20 @@
+# Mapare FICTIVĂ pentru un „alt broker” (date inventate, doar pentru testul importatorului).
+[source]
+format = "csv"
+delimiter = ","
+decimal = "."
+
+[constants]
+kind = "cfd"
+category = "acțiuni"
+
+[columns]
+symbol = "Ticker"
+description = "Name"
+currency = "Ccy"
+min_trade_value = "Min order"
+spread_floor_pct = { column = "Spread markup (bp)", unit = "bp" }
+swap_long_daily_pct = { column = "Overnight long (bp/day)", unit = "bp" }
+swap_short_daily_pct = { column = "Overnight short (bp/day)", unit = "bp" }
+shortable = { column = "Short allowed", true = ["yes"], false = ["no"] }
+hours = "Trading hours"

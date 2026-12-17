@@ -1,0 +1,78 @@
+# CI of the public repository: Windows first (the target platform) — the pinned packages from the lock file, ruff,
+# pyflakes, the leak scan and the fast test suite; Linux runs the same suite as an experimental job (not verified by
+# the author). No secrets, no publishing; the tests never use the network (tests/conftest.py blocks it), only the
+# package installation step downloads from PyPI.
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Windows (lint and fast suite)
+    runs-on: windows-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements-lock.txt
+            requirements-dev.txt
+
+      - name: Install the pinned packages (requirements-lock.txt and the development tools)
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: ruff
+        run: python -m ruff check .
+
+      - name: pyflakes
+        run: python -m pyflakes *.py tests brokers tools validation
+
+      - name: Leak scan
+        # --public-strings: the copyright line of LICENSE and the feedback channel of about.py are public on purpose
+        run: python tools/leak_scan.py . --quiet --no-history-terms --public-strings
+
+      - name: Fast test suite
+        run: python -m pytest -m "not slow" --skip-medium -q -p no:cacheprovider
+
+  linux:
+    name: Linux (fast suite, experimental)
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    continue-on-error: true
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements-lock.txt
+            requirements-dev.txt
+
+      - name: Install the pinned packages (requirements-lock.txt and the development tools)
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Fast test suite
+        run: python -m pytest -m "not slow" --skip-medium -q -p no:cacheprovider

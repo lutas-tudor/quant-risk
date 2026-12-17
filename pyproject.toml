@@ -1,0 +1,61 @@
+# Metadatele proiectului și configurarea uneltelor (misiunea 23). Nu e un pachet instalabil: aplicația rulează din
+# folderul ei (modulele la rădăcină), cu versiunile fixate din requirements-lock.txt. Testele: pytest.ini.
+
+[project]
+name = "quant-risk"
+version = "0.9.5"
+description = "Local risk assessment for a single trade setup: simulations, historical replay and broker costs. Not financial advice."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+keywords = ["risk", "monte-carlo", "trading", "simulation", "garch", "bootstrap", "streamlit"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "Natural Language :: English",
+    "Natural Language :: Romanian",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+# Limitele: minimul verificat (requirements.txt) și sub următoarea versiune majoră a celei fixate în
+# requirements-lock.txt. Fără numba: cu el instalat, arch îl folosește singur (aceleași cifre, dar dublu de memorie).
+dependencies = [
+    "numpy>=1.26,<3",
+    "pandas>=2.0,<4",
+    "quantstats>=0.0.83,<0.1",
+    "pyperclip>=1.8,<2",
+    "pyarrow>=14.0,<27",
+    "yfinance>=0.2.40,<2",
+    "lightweight-charts>=2.1,<3",
+    "arch>=7.0,<9",
+    "matplotlib>=3.8,<4",
+    "pdfplumber>=0.11,<0.12",
+    "openpyxl>=3.1,<4",
+    "streamlit>=1.66,<2",
+    "certifi>=2024.2",  # importat direct de certs.py (calea certificatelor pentru descărcări)
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.1,<10", "pyflakes>=4.0,<5", "psutil>=7.1,<8", "ruff>=0.17,<0.18"]
+
+[tool.uv]
+package = false  # aplicația nu se instalează ca pachet: uv doar gestionează mediul
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = [".venv*", "public_export", "dist", "out", "data", "logs", "reports", "validation/data",
+                  "validation/work", "docs_sursa_m20"]
+
+[tool.ruff.lint]
+# Setul minim: erorile de sintaxă și de import (E4, E7, E9) și pyflakes (F). Restul regulilor nu se aplică încă,
+# ca să nu rescriem codul în masă (misiunea 23: doar corecturile sigure).
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+# Importurile după cod sunt intenționate: app.py afișează mesajul de încărcare înaintea importurilor grele (misiunea
+# 15); predict.py fixează firele BLAS înaintea lui numpy (misiunea 9).
+"app.py" = ["E402"]
+"validation/predict.py" = ["E402"]

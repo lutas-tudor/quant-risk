@@ -1,0 +1,25 @@
+# instrument.example.toml — EXEMPLU de configurare a costurilor. NU sunt tarifele reale ale vreunui broker.
+# Copiază fișierul ca instrument.toml (citit automat din folderul curent) și pune valorile din contractul tău.
+# Toate procentele sunt FRACȚII: 0.001 = 0,1%. Opțiunile din linia de comandă au prioritate față de acest fișier.
+#
+# Chei comune: spread_pct, commission_pct, commission_min_eur, commission_fixed_eur, fractional_shares, price_scale
+# Doar [cfd]:  leverage, financing_annual_rate, margin_closeout_level
+# Doar [etf]:  ter_annual (informativ: TER-ul e deja în prețul ETF-ului)
+
+[cfd]
+spread_pct = 0.001              # EXEMPLU: spread bid–ask complet 0,1%
+commission_pct = 0.0            # EXEMPLU: fără comision separat (costul e în spread)
+leverage = 5                    # EXEMPLU: 5:1
+financing_annual_rate = 0.07    # EXEMPLU: 7% pe an, pe zile calendaristice
+margin_closeout_level = 0.5     # EXEMPLU: închidere la 50% din marjă
+
+[shares]
+spread_pct = 0.0005             # EXEMPLU
+commission_pct = 0.001          # EXEMPLU: 0,1% din valoare...
+commission_min_eur = 5.0        # EXEMPLU: ...minim 5 EUR per tranzacție
+fractional_shares = false
+
+[etf]
+spread_pct = 0.0003             # EXEMPLU
+commission_fixed_eur = 2.0      # EXEMPLU: 2 EUR fix per tranzacție
+ter_annual = 0.0007             # EXEMPLU: TER 0,07%/an (informativ)

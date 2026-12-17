@@ -1,0 +1,137 @@
+# EXEMPLU — profil de broker cu date FICTIVE, doar pentru a arăta formatul. Textele afișate (nume, titluri, note) sunt
+# bilingve, „română / English”, pentru că apar și în rapoartele în engleză (misiunea 17, A13-44).
+# Valorile sunt inventate și nu corespund niciunui broker. / The values are invented and match no broker.
+# NU sunt tarifele niciunui broker real. Pentru brokerul tău: copiază directorul (ex. brokers/brokerul_meu/),
+# completează valorile din documentele lui oficiale și reîmprospătează-le când apar versiuni noi.
+#
+# Toate procentele sunt FRACȚII: 0.003 = 0,3%; swap -0.0004 = -0,04% pe zi (negativ = cost, ca în documentele brokerilor).
+
+[profile]
+name = "example"
+display_name = "Broker EXEMPLU / EXAMPLE broker (date fictive / fictitious data)"
+account_currency = "EUR"
+valid_from = 2026-01-01
+retrieved_at = 2026-01-15
+source = "date fictive pentru documentație și teste / fictitious data for documentation and tests"
+notes = "Exemplu: valorile sunt inventate și nu trebuie folosite pentru decizii. / Example: the values are made up and must not be used for decisions."
+closeout_level = 0.7
+
+[leverage]
+cfd = 1.4
+
+# Comision per tip. Plafon lunar: sub monthly_free_turnover se aplică pct/min, peste el pct_above/min_above
+# (doar pe partea care depășește plafonul).
+[commission.shares]
+pct = 0.0
+min = 0.0
+monthly_free_turnover = 30000.0
+pct_above = 0.0012
+min_above = 3.0
+document = "tarife"
+
+[commission.etf]
+pct = 0.0
+min = 0.0
+monthly_free_turnover = 30000.0
+pct_above = 0.0012
+min_above = 3.0
+document = "tarife"
+
+[commission.cfd]
+pct = 0.0
+min = 0.0
+document = "tarife"
+
+# Taxa de conversie valutară (doar dacă moneda instrumentului diferă de a contului):
+# on = "pnl" → pe rezultatul tranzacției; on = "value" → pe valoarea fiecărei tranzacții (cumpărare și vânzare).
+[fx_fee]
+cfd = { pct = 0.0035, on = "pnl", document = "tarife" }
+shares = { pct = 0.0035, on = "value", document = "tarife" }
+etf = { pct = 0.0035, on = "value", document = "tarife" }
+
+# Convenția swap: "calendar" = fiecare zi (inclusiv weekend) e taxată; "business" = zile lucrătoare,
+# cu triple_day = ziua cu swap triplu (ex. "fri"), dacă există.
+[swap]
+convention = "calendar"
+short_never_positive = true
+
+# Valori implicite pentru instrumentele care NU sunt în instruments.csv.
+[defaults.cfd]
+spread_floor_pct = 0.0015
+min_trade_value = 15.0
+
+[[documents]]
+key = "tarife"
+title = "Tabel de tarife EXEMPLU / EXAMPLE fee table"
+valid_from = 2026-01-01
+retrieved_at = 2026-01-15
+source = "fictiv / fictitious"
+
+[[documents]]
+key = "swap"
+title = "Tabel de swap-uri EXEMPLU / EXAMPLE swap table"
+valid_from = 2026-01-10
+retrieved_at = 2026-01-15
+source = "fictiv / fictitious"
+
+# Taxe locale: pe țară (din sufixul simbolului: FR = .PA/.FR, US = fără sufix/.US, UK = .L/.UK …) sau pe sufix.
+# side = "buy" / "sell" / "both"; above = doar peste această valoare; tiers = [[limită superioară, taxă fixă], …].
+[[taxes]]
+name = "Taxă EXEMPLU pe cumpărare (FR) / EXAMPLE purchase tax (FR)"
+countries = ["FR"]
+kinds = ["shares", "etf"]
+side = "buy"
+pct = 0.003
+condition = "exemplu de listă de emitenți pe care programul nu o poate verifica / example list of issuers that the program cannot check"
+list_based = true                 # taxă doar pentru emitenții de pe o listă → „posibil aplicabilă”
+document = "tarife"
+
+[[taxes]]
+name = "Taxă EXEMPLU pe vânzare (US) / EXAMPLE sale tax (US)"
+countries = ["US"]
+kinds = ["shares", "etf"]
+side = "sell"
+pct = 0.00002
+document = "tarife"
+
+[[taxes]]
+name = "Taxă EXEMPLU fixă pe trepte (IT, CFD) / EXAMPLE tiered fixed tax (IT, CFD)"
+countries = ["IT"]
+kinds = ["cfd"]
+side = "both"
+tiers = [[1000.0, 0.2], [10000.0, 1.0], [inf, 5.0]]
+document = "tarife"
+
+# Taxa reținută din echivalentul dividendului la CFD long, pe piață: rata × dividendul se scade din P&L la datele
+# ex-dividend proiectate (uniform pe an fără ele), deci INTRĂ în EV și în pragul de echilibru. Se potrivește după kinds,
+# categories (acțiuni / etf: cere instrumentul în instruments.csv, altfel categoria e necunoscută și regula nu se aplică),
+# currencies, countries sau region = "europe" (orice bursă europeană, nu US).
+[[dividend_tax]]
+name = "Acțiuni CFD Germania (EXEMPLU) / German share CFDs (EXAMPLE)"
+kinds = ["cfd"]
+categories = ["acțiuni"]
+countries = ["DE"]
+rate = 0.25
+document = "tarife"
+
+[[dividend_tax]]
+name = "Acțiuni CFD SUA (EXEMPLU) / US share CFDs (EXAMPLE)"
+kinds = ["cfd"]
+categories = ["acțiuni"]
+countries = ["US"]
+rate = 0.30
+document = "tarife"
+
+[[dividend_tax]]
+name = "ETF CFD Europa (EXEMPLU) / European ETF CFDs (EXAMPLE)"
+kinds = ["cfd"]
+categories = ["etf"]
+region = "europe"
+rate = 0.08
+document = "tarife"
+
+# Acțiunile reale: doar ce spun documentele (textul și exemplele date acolo), fără rate pe țară inventate.
+[dividends]
+shares_note = "EXEMPLU: impozitul pe dividende se reține la sursă la rata locală. / EXAMPLE: dividend tax is withheld at source at the local rate."
+shares_examples = { DE = 0.26 }
+document = "tarife"

@@ -1,0 +1,4 @@
+Ticker,Name,Ccy,Min order,Spread markup (bp),Overnight long (bp/day),Overnight short (bp/day),Short allowed,Trading hours
+SAP.DE,FICTIONAL Alpha,EUR,20,15,-2.9,-1.1,yes,08:15-16:45
+AAPL.US,FICTIONAL Beta,USD,20,15,-3.4,-1.2,yes,14:45-21:15
+MC.PA,FICTIONAL Gamma,EUR,20,20,-2.7,-0.8,no,08:15-16:45

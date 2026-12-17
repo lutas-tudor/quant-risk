@@ -1,0 +1,1 @@
+symbol,kind,currency,description,category,lot_size,min_trade_value,spread_floor_pct,spread_entry_pct,spread_exit_pct,spread_stress_pct,swap_long_daily_pct,swap_short_daily_pct,fx_fee_pct,hours,shortable,close_only,price_scale,source,valid_from,retrieved_at,notes

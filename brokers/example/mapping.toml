@@ -1,0 +1,28 @@
+# EXEMPLU de mapare pentru importatorul generic (date fictive în import_example.csv):
+#   python -m brokers.importers.generic_csv brokers/example/import_example.csv \
+#       --mapping brokers/example/mapping.toml --out brokers/brokerul_meu/instruments.csv
+#
+# Stânga = câmpul standard din instruments.csv; dreapta = coloana din fișierul brokerului.
+# unit = "percent" împarte la 100 („0,15%” → 0.0015); "bp" împarte la 10 000; "fraction" lasă valoarea așa.
+
+[source]
+format = "csv"
+delimiter = ";"
+decimal = ","
+encoding = "utf-8"
+
+[constants]
+kind = "cfd"
+category = "acțiuni"
+source = "swap"
+
+[columns]
+symbol = "Instrument"
+currency = "Monedă"
+description = "Denumire"
+min_trade_value = "Valoare minimă"
+spread_floor_pct = { column = "Markup în spread", unit = "percent" }
+swap_long_daily_pct = { column = "Swap long (%/zi)", unit = "percent" }
+swap_short_daily_pct = { column = "Swap short (%/zi)", unit = "percent" }
+shortable = { column = "Vânzare în lipsă", true = ["Da"], false = ["Nu"] }
+hours = "Program"
