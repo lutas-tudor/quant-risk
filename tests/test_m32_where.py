@@ -5,6 +5,7 @@ raportul cu valoarea lipsă, iar paginile aplicației (AppTest) arată ajutorul 
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 
@@ -71,6 +72,7 @@ def test_a_marker_shows_only_the_generic_text_and_a_written_path_is_added(tmp_pa
     (root / "bb" / "help.toml").write_text(
         f'display_name = "BB"\n[where.ro]\nspread = "{marker}"\nswap = "Instrument → Specificații → Swap long"\n'
         f'[where.en]\nswap = ""\n', encoding="utf-8")
+    first_mtime = (root / "bb" / "help.toml").stat().st_mtime_ns
     with i18n.using("ro"):
         assert where_help.broker_text("spread", "bb", adapters_dir=root) is None
         assert where_help.paragraphs("spread", "bb", adapters_dir=root) == where_help.paragraphs("spread")
@@ -80,6 +82,9 @@ def test_a_marker_shows_only_the_generic_text_and_a_written_path_is_added(tmp_pa
         assert where_help.paragraphs("swap", "bb", adapters_dir=root) == where_help.paragraphs("swap")  # gol
     assert where_help.pending_markers("bb", adapters_dir=root) == [("en", "swap"), ("ro", "spread")]
     (root / "bb" / "help.toml").write_text("[where.ro\nstricat", encoding="utf-8")
+    # două scrieri în același tick de ceas dau același mtime; cache-ul _read e pe (cale, mtime)
+    t = first_mtime + 2_000_000_000
+    os.utime(root / "bb" / "help.toml", ns=(t, t))
     assert where_help.paragraphs("swap", "bb", adapters_dir=root) == where_help.paragraphs("swap")  # fără eroare
 
 

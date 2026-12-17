@@ -129,16 +129,23 @@ def test_same_shocks_between_scenarios_and_reuse_of_chosen_drift() -> None:
 
 def test_higher_drift_lowers_prob_loss_and_raises_median() -> None:
     rep = _cfd_run("zero", RATES)
-    for m in rep.models.values():
+    for name, m in rep.models.items():
         for h in m.horizons:
             sc = [m.scenarios[k][h] for k in SCENARIO_ORDER]
-            assert sc[0].prob_loss >= sc[1].prob_loss >= sc[2].prob_loss
-            assert sc[0].median < sc[1].median < sc[2].median
-            assert sc[0].prob_target_first <= sc[1].prob_target_first <= sc[2].prob_target_first  # type: ignore[operator]
+            assert sc[0].prob_loss >= sc[1].prob_loss >= sc[2].prob_loss, (
+                f"{name} {h} P(pierdere) {dict(zip(SCENARIO_ORDER, [s.prob_loss for s in sc]))}")
+            assert sc[0].median < sc[1].median < sc[2].median, (
+                f"{name} {h} mediana {dict(zip(SCENARIO_ORDER, [s.median for s in sc]))}")
+            assert sc[0].prob_target_first <= sc[1].prob_target_first <= sc[2].prob_target_first, (  # type: ignore[operator]
+                f"{name} {h} P(țintă întâi) {dict(zip(SCENARIO_ORDER, [s.prob_target_first for s in sc]))}")
             nets = [np.median(m.scenario_outputs[k][h]["net_return"]) for k in SCENARIO_ORDER]
-            assert nets[0] <= nets[1] <= nets[2]
+            assert nets[0] <= nets[1] <= nets[2], f"{name} {h} mediana netă {dict(zip(SCENARIO_ORDER, nets))}"
     long = [m.scenarios["moderat"]["2y"].prob_loss - m.scenarios["moderat"]["1m"].prob_loss for m in rep.models.values()]
-    assert all(x < 0 for x in long)  # cu creștere pozitivă, P(pierdere) scade cu orizontul
+    loss = {name: (m.scenarios["moderat"]["1m"].prob_loss, m.scenarios["moderat"]["2y"].prob_loss)
+            for name, m in rep.models.items()}
+    detail = "; ".join(f"{name}: 1m={p1!r}, 2y={p2!r}, 2y-1m={p2 - p1!r}" for name, (p1, p2) in loss.items())
+    # cu creștere pozitivă, P(pierdere) scade cu orizontul
+    assert all(x < 0 for x in long), f"moderat: P(pierdere) la 2y nu e sub cea de la 1m pe toate modelele: {detail}"
 
 
 # ------------------------------- validare ------------------------------- #
