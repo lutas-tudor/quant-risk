@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import math
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -18,6 +17,7 @@ import scan
 import services
 from breakeven_drift import ev_at
 from data_manager import DataManager, DataManagerConfig
+from garch_exact import EXACT_GARCH, SKIP_REASON
 from history_replay import ReplaySetup, replay
 from instrument import EXIT_STOP, EXIT_TARGET, InstrumentConfig, build_plan, make_path_hook
 from level_modes import mode_rows, replay_pair
@@ -268,32 +268,32 @@ GOLDEN_REPLAY = {
 }
 
 
-#: Misiunea 23 (CI pe Linux): valorile „de aur” ale GARCH (estimare prost condiționată pe seria i.i.d.) depind de exp /
-#: log din biblioteca C a platformei: exacte doar pe Windows, unde au fost produse; GBM și bootstrap exact peste tot.
-EXACT_GARCH = sys.platform == "win32"
-
-
+#: Misiunile 23 și 49: valorile „de aur” ale GARCH (estimare prost condiționată pe seria i.i.d.) depind de calculator
+#: (biblioteca C, procesorul): verificate exact doar unde au fost produse (`garch_exact.EXACT_GARCH`, altfel cazul e
+#: sărit cu motiv); GBM și bootstrap exact peste tot.
+@pytest.mark.parametrize("key", list(GOLDEN), ids="-".join)
 @pytest.mark.parametrize("explicit", [False, True])
-def test_close_mode_identical_to_previous_version(explicit: bool) -> None:
+def test_close_mode_identical_to_previous_version(explicit: bool, key: tuple[str, str, str]) -> None:
+    drift, model, h = key
+    if model == "garch" and not EXACT_GARCH:
+        pytest.skip(SKIP_REASON)
     extra = {"levels_mode": "close"} if explicit else {}  # implicitul bibliotecii rămâne „close”
-    for (drift, model, h), expected in GOLDEN.items():
-        if model == "garch" and not EXACT_GARCH:
-            continue
-        rep, _ = sim_run(drift, **extra)
-        m = rep.models[model]
-        s, po = m.horizons[h], m.path_outputs[h]
-        got = (s.median, s.percentiles[5], s.percentiles[95], s.prob_loss, s.cvar, s.mdd_p5, s.prob_hit_target,
-               s.prob_hit_stop, s.prob_target_first, s.prob_stop_first, float(np.sum(s.returns)),
-               float(np.sum(po["net_return"])), int(np.sum(po["exit_code"])), float(np.sum(po["exit_ratio"])))
-        assert got == pytest.approx(expected, rel=1e-12, abs=1e-12)
-        assert s.close_levels is None and not m.close_path_outputs
-    rep, _ = sim_run("zero", **extra)
-    if EXACT_GARCH:
-        g = rep.models["garch"]
+    rep, _ = sim_run(drift, **extra)
+    m = rep.models[model]
+    s, po = m.horizons[h], m.path_outputs[h]
+    got = (s.median, s.percentiles[5], s.percentiles[95], s.prob_loss, s.cvar, s.mdd_p5, s.prob_hit_target,
+           s.prob_hit_stop, s.prob_target_first, s.prob_stop_first, float(np.sum(s.returns)),
+           float(np.sum(po["net_return"])), int(np.sum(po["exit_code"])), float(np.sum(po["exit_ratio"])))
+    assert got == pytest.approx(GOLDEN[key], rel=1e-12, abs=1e-12)
+    assert s.close_levels is None and not m.close_path_outputs
+    if drift == "zero":  # aceeași rulare cu deriva zero: loviturile bootstrap-ului în primele bare
+        assert rep.models["bootstrap"].first_hit_by_bars == GOLDEN_HITS
+    if model == "garch":  # scenariul moderat al GARCH, pe rularea cu deriva zero
+        rep0, _ = sim_run("zero", **extra)
+        g = rep0.models["garch"]
         sc, so = g.scenarios["moderat"]["1y"], g.scenario_outputs["moderat"]["1y"]
         assert (sc.median, sc.prob_loss, sc.prob_target_first, sc.prob_stop_first, float(np.sum(so["pnl"]))) == \
             pytest.approx(GOLDEN_SCENARIO, rel=1e-12)
-    assert rep.models["bootstrap"].first_hit_by_bars == GOLDEN_HITS
 
 
 def test_close_mode_replay_identical_to_previous_version() -> None:

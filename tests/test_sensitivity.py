@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import math
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -14,6 +13,7 @@ import analyze
 import scan
 import services
 from data_manager import DataManager, DataManagerConfig
+from garch_exact import EXACT_GARCH, SKIP_REASON, exact_garch
 from instrument import InstrumentConfig, build_plan, make_path_hook
 from pipeline import run_full_analysis
 from scan import ScanRow, ScanSettings, scenario_ranking
@@ -77,23 +77,33 @@ GOLDEN = {
 }
 
 
-#: Misiunea 23 (CI pe Linux): estimarea GJR-GARCH-t pe o serie i.i.d. e prost condiționată, deci valorile „de aur” ale
-#: GARCH (bit cu bit) depind de exp / log din biblioteca C a platformei: exacte doar pe Windows, unde au fost produse.
-#: GBM și bootstrap rămân verificate exact pe orice platformă.
-EXACT_GARCH = sys.platform == "win32"
-
-
+#: Misiunile 23 și 49: estimarea GJR-GARCH-t pe o serie i.i.d. e prost condiționată, deci valorile „de aur” ale GARCH
+#: (bit cu bit) depind de calculator (biblioteca C, procesorul): verificate exact doar unde au fost produse
+#: (`garch_exact.EXACT_GARCH`, altfel cazul e sărit cu motiv). GBM și bootstrap rămân verificate exact peste tot.
+@pytest.mark.parametrize("key", list(GOLDEN), ids="-".join)
 @pytest.mark.parametrize("with_scenarios", [False, True])
-def test_chosen_drift_results_identical_to_previous_version(with_scenarios: bool) -> None:
-    for (drift, model, h), expected in GOLDEN.items():
-        if model == "garch" and not EXACT_GARCH:
-            continue
-        rep = _cfd_run(drift, RATES if with_scenarios else None)
-        m = rep.models[model]
-        s = m.horizons[h]
-        got = (s.median, s.percentiles[5], s.percentiles[95], s.prob_loss, s.cvar, s.mdd_p5, s.prob_target_first,
-               s.prob_stop_first, float(np.sum(s.returns)), float(np.sum(m.path_outputs[h]["net_return"])))
-        assert got == pytest.approx(expected, rel=1e-12, abs=1e-12)
+def test_chosen_drift_results_identical_to_previous_version(with_scenarios: bool, key: tuple[str, str, str]) -> None:
+    drift, model, h = key
+    if model == "garch" and not EXACT_GARCH:
+        pytest.skip(SKIP_REASON)
+    rep = _cfd_run(drift, RATES if with_scenarios else None)
+    m = rep.models[model]
+    s = m.horizons[h]
+    got = (s.median, s.percentiles[5], s.percentiles[95], s.prob_loss, s.cvar, s.mdd_p5, s.prob_target_first,
+           s.prob_stop_first, float(np.sum(s.returns)), float(np.sum(m.path_outputs[h]["net_return"])))
+    assert got == pytest.approx(GOLDEN[key], rel=1e-12, abs=1e-12)
+
+
+def test_exact_garch_rule() -> None:
+    """Misiunea 49: exactitatea GARCH e a calculatorului autorului (Windows, în afara unui CI), nu a oricărui Windows."""
+    assert exact_garch({}, "win32") is True
+    assert exact_garch({}, "linux") is False
+    assert exact_garch({"GITHUB_ACTIONS": "true"}, "win32") is False
+    assert exact_garch({"CI": "true"}, "win32") is False
+    assert exact_garch({"CI": "false", "GITHUB_ACTIONS": ""}, "win32") is True
+    assert exact_garch({"QUANT_RISK_EXACT_GARCH": "0"}, "win32") is False
+    assert exact_garch({"QUANT_RISK_EXACT_GARCH": "1", "GITHUB_ACTIONS": "true"}, "linux") is True
+    assert exact_garch({"QUANT_RISK_EXACT_GARCH": "da"}, "win32") is True  # altă valoare: regula obișnuită
 
 
 def test_scenarios_do_not_change_any_main_output() -> None:
@@ -140,12 +150,17 @@ def test_higher_drift_lowers_prob_loss_and_raises_median() -> None:
                 f"{name} {h} P(țintă întâi) {dict(zip(SCENARIO_ORDER, [s.prob_target_first for s in sc]))}")
             nets = [np.median(m.scenario_outputs[k][h]["net_return"]) for k in SCENARIO_ORDER]
             assert nets[0] <= nets[1] <= nets[2], f"{name} {h} mediana netă {dict(zip(SCENARIO_ORDER, nets))}"
-    long = [m.scenarios["moderat"]["2y"].prob_loss - m.scenarios["moderat"]["1m"].prob_loss for m in rep.models.values()]
+    # pe 600 de traiectorii diferența GARCH (−0,015) e sub o eroare standard: decisă de parametrii estimați, deci de
+    # calculator (misiunea 49) → GARCH doar cu EXACT_GARCH; gbm și bootstrap nu depind de estimare
+    checked = [name for name in rep.models if name != "garch" or EXACT_GARCH]
+    long = [rep.models[name].scenarios["moderat"]["2y"].prob_loss - rep.models[name].scenarios["moderat"]["1m"].prob_loss
+            for name in checked]
     loss = {name: (m.scenarios["moderat"]["1m"].prob_loss, m.scenarios["moderat"]["2y"].prob_loss)
             for name, m in rep.models.items()}
     detail = "; ".join(f"{name}: 1m={p1!r}, 2y={p2!r}, 2y-1m={p2 - p1!r}" for name, (p1, p2) in loss.items())
     # cu creștere pozitivă, P(pierdere) scade cu orizontul
-    assert all(x < 0 for x in long), f"moderat: P(pierdere) la 2y nu e sub cea de la 1m pe toate modelele: {detail}"
+    assert all(x < 0 for x in long), (
+        f"moderat: P(pierdere) la 2y nu e sub cea de la 1m pe toate modelele verificate ({', '.join(checked)}): {detail}")
 
 
 # ------------------------------- validare ------------------------------- #
