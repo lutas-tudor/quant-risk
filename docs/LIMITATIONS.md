@@ -78,6 +78,14 @@ here is financial advice or a trading signal.
   expected value carry a "±" error; when the expected value is within two standard errors of zero, "In plain words"
   says only that the trade roughly breaks even (within the simulation's noise). In the grid of levels, the best cell is
   optimistic through selection.
+- **GJR-GARCH figures can differ slightly between computers.** The model's estimate stops at the optimiser's
+  tolerance, and the last digits of exp / log depend on the processor and the C library, so another computer can end
+  at slightly different parameters and, through them, at partly different random shocks. In a test that imitates this
+  by nudging the optimiser's starting point (by 1e-12, relative; 20 variations, SAP.DE and BTC-USD, 5,000 paths), the
+  measured GARCH figures (the probability of a loss, the median, P5 and P95, from 1 month to 2 years) moved by at most
+  about 1.2 times their Monte Carlo standard error, the size of the "±" the report shows next to a probability. That
+  test simulates the effect; it is not a measurement on other computers. GBM and the bootstrap do not depend on the
+  estimate: their golden-value tests pass to 1e-12 on both Windows and Linux in the continuous integration.
 - **Execution is idealised.** With intraday checks, simulated exits are at the level; opening gaps (exit at the Open)
   exist only in the bootstrap with sampled excursions and in the history replay, not in GBM and GJR-GARCH. Slippage is
   not modelled, so a real loss at the stop can be larger. When levels are checked on closes

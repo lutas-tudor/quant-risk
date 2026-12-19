@@ -247,11 +247,11 @@ def test_no_unfinished_text_in_any_app_page(tmp_path: Path, monkeypatch: pytest.
     problems: list[str] = []
     at = run(AppTest.from_file(str(ROOT / "app.py"), default_timeout=240))  # prima pornire: asistentul de broker
     seen = _app_texts(at)
-    if repo_layout.has_preset():  # misiunea 29: cu presetul XTB, primul ecran e „Început rapid”
-        assert "Început rapid → prima analiză" in seen  # și etichetele butoanelor
-        problems += [p for t in seen for p in unfinished(t, "asistent: început rapid")]
-        click(at, "Configurare completă (PDF-urile tale, valorile din cont, alt broker sau doar demo)")
-        seen = _app_texts(at)
+    # primul ecran e „Început rapid”: cu presetul XTB din misiunea 29, iar din misiunea 32 și fără el (exportul public)
+    assert "Început rapid → prima analiză" in seen  # și etichetele butoanelor
+    problems += [p for t in seen for p in unfinished(t, "asistent: început rapid")]
+    click(at, "Configurare completă (PDF-urile tale, valorile din cont, alt broker sau doar demo)")
+    seen = _app_texts(at)
     assert "Aleg: XTB" in seen  # și etichetele butoanelor
     problems += [p for t in seen for p in unfinished(t, "asistent: broker")]
     click(at, "Aleg: XTB")

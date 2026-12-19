@@ -207,7 +207,7 @@ def test_quick_start_reaches_the_same_valid_state_without_confirming_anything(fi
 def test_quick_start_first_analysis_is_shown_in_the_wizard_with_generic_provenance(first_run: dict[str, Path]) -> None:
     """Prima analiză după „Început rapid”, CFD: rezultatul în asistent (fără clic pe un tab), pragurile de marjă cu
     proveniența pragurilor XTB văzute în xStation (misiunea 30, B6; înainte „implicit generic — verifică la broker”) —
-    nu „confirmat în platformă”."""
+    nu „confirmat în platformă”. Fără presetul XTB (exportul public, misiunea 51): profilul neutru, pragurile generice."""
     at = run_app()
     click(at, t("app.wizard_quick.go"))
     p = first_run["prices"]["SAP.DE"]  # type: ignore[index]
@@ -218,11 +218,17 @@ def test_quick_start_first_analysis_is_shown_in_the_wizard_with_generic_provenan
     a = next(iter(at.session_state["analyses"].values()))
     rows = {f.field or f.label: f for f in a.result.cost_sources.provenance}
     origins = {f.origin for f in a.result.cost_sources.provenance}
-    assert "xstation" in origins and "platforma" not in origins
-    # Margin Call din presetul XTB, nu avertizarea generică
-    assert a.result.cost_sources.margin_warning_level == services.preset_margin_levels("xtb").margin_call_level
     html = Path(a.result.html_path).read_text(encoding="utf-8")
-    assert str(t("broker.origin_labels.xstation")) in html
+    if repo_layout.has_preset():
+        assert "xstation" in origins and "platforma" not in origins
+        # Margin Call din presetul XTB, nu avertizarea generică
+        assert a.result.cost_sources.margin_warning_level == services.preset_margin_levels("xtb").margin_call_level
+        assert str(t("broker.origin_labels.xstation")) in html
+    else:
+        assert "generic" in origins and not origins & {"xstation", "platforma"}
+        generic = services.load_params(quick_store(first_run))[0].margin_warning_generic
+        assert a.result.cost_sources.margin_warning_level == generic == 1.0
+        assert str(t("broker.origin_labels.generic")) in html and str(t("broker.origin_labels.xstation")) not in html
     assert rows  # proveniența există
     (item,) = quick_store(first_run).list_items()
     assert item.entry_mode == "market"

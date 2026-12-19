@@ -28,6 +28,12 @@ minutes and the full suite (`pytest -q`) about 75 minutes; the CI runs the fast 
 The tests never use the network and never write to your `data/` folder; a test that needs a file which is not in the
 repository must skip with a clear reason.
 
+Four golden-value test cases of the GJR-GARCH model are exact only on the computer where their values were produced
+(the model's estimate depends on the processor's last digits). On Windows outside a CI they run with a tolerance of
+1e-12; on other systems and in a CI they are skipped (`pytest -rs` shows the reason). If they fail on your machine
+without any change of yours, run the suite with `QUANT_RISK_EXACT_GARCH=0` (they are skipped);
+`QUANT_RISK_EXACT_GARCH=1` runs them anywhere.
+
 ## Style
 
 - **Every change comes with tests.** Modular, type-hinted, documented code; no placeholders.
