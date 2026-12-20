@@ -66,6 +66,7 @@ Two pre-registered tests on real data, each evaluated once on data the models ha
 
 1. Install [uv](https://docs.astral.sh/uv/) (one command, no admin rights:
    `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`).
+   After installing, open a new terminal window so that the new PATH is picked up.
 2. Clone or download this repository, then **double-click `START_AICI.bat`**. The first start prepares Python 3.12
    and the pinned packages from `requirements-lock.txt` (about 155 MB, plus about 21 MB for Python if it is missing;
    usually 2–10 minutes), runs a health check on synthetic data and opens the app in your browser (local address
@@ -94,7 +95,7 @@ uv pip install -r requirements-dev.txt                        # the pinned packa
 Run the app from the repository folder, so that `.streamlit/config.toml` applies (local address only, no usage
 statistics). Your data (watch list, journal, broker profiles, reports) go to `data/`, `reports/` and `brokers/` next
 to the code, all ignored by git; set `QUANT_RISK_HOME` to keep them elsewhere. The full suite (`pytest -q`) takes
-about 75 minutes. The tests never use the network (it is blocked in `tests/conftest.py`) and never touch your `data/`
+about an hour. The tests never use the network (it is blocked in `tests/conftest.py`) and never touch your `data/`
 folder. More in [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/TEHNIC.md](docs/TEHNIC.md) (the full technical reference
 and every command-line option, Romanian).
 

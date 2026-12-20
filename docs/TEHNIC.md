@@ -116,7 +116,7 @@ nu oprește analiza.
 Testele sunt doar în clona git (pachetul pentru testeri nu le conține, misiunea 17). Mediul de dezvoltare: vezi
 „Pornire în VS Code” mai jos.
 ```powershell
-.venv\Scripts\python -m pytest                         # suita completă (~75 de minute)
+.venv\Scripts\python -m pytest                         # suita completă (~o oră)
 run_fast_tests.bat                                     # -m "not slow" --skip-medium: fără slow și medium (~30 de minute)
 .venv\Scripts\python -m pytest -m medium -q             # doar testele „medium” (tests/medium_tests.txt)
 ```

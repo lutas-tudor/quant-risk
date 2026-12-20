@@ -154,12 +154,16 @@ goto end_pause
 
 :no_uv
 echo.
-%QR_RO%echo  Lipseste program\uv\uv.exe (pachetul e incomplet sau antivirusul l-a mutat in carantina).
+%QR_RO%echo  Nu gasesc uv (nici program\uv\uv.exe, nici in PATH).
+%QR_RO%echo  Din sursa (git clone): instaleaza uv - https://docs.astral.sh/uv/ - apoi deschide o fereastra noua
+%QR_RO%echo  de terminal si porneste din nou START_AICI.bat.
+%QR_RO%echo  Din pachetul beta: program\uv\uv.exe lipseste (pachetul e incomplet sau antivirusul l-a mutat in carantina).
 %QR_RO%echo  Dezarhiveaza din nou tot pachetul; daca se repeta, verifica antivirusul.
-%QR_RO%echo  Din sursa (git clone): instaleaza uv - https://docs.astral.sh/uv/ - apoi porneste din nou START_AICI.bat.
-%QR_EN%echo  program\uv\uv.exe is missing (the package is incomplete or the antivirus quarantined it).
+%QR_EN%echo  uv was not found (neither program\uv\uv.exe nor in PATH).
+%QR_EN%echo  From the source (git clone): install uv - https://docs.astral.sh/uv/ - then open a new terminal window
+%QR_EN%echo  and start START_AICI.bat again.
+%QR_EN%echo  From the beta package: program\uv\uv.exe is missing (the package is incomplete or the antivirus quarantined it).
 %QR_EN%echo  Extract the whole package again; if it happens again, check the antivirus.
-%QR_EN%echo  From the source (git clone): install uv - https://docs.astral.sh/uv/ - then start START_AICI.bat again.
 >>"%QR_LOG%" echo %date% %time%  START_AICI: lipseste uv.exe
 goto end_pause
 

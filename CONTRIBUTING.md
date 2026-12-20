@@ -24,7 +24,7 @@ uv pip install -r requirements-dev.txt                                        # 
 ```
 
 On Windows replace `.venv/bin/python` with `.venv\Scripts\python`. On a recent laptop the fast suite takes about 30
-minutes and the full suite (`pytest -q`) about 75 minutes; the CI runs the fast suite.
+minutes and the full suite (`pytest -q`) about an hour; the CI runs the fast suite.
 The tests never use the network and never write to your `data/` folder; a test that needs a file which is not in the
 repository must skip with a clear reason.
 

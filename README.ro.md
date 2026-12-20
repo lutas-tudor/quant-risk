@@ -38,7 +38,8 @@ problemă, deschide un issue și descrie ce ai făcut, fără pachet de feedback
 
 ## Pornire (Windows)
 
-Instalezi [uv](https://docs.astral.sh/uv/), clonezi sau descarci repo-ul, apoi dublu-click pe `START_AICI.bat`:
+Instalezi [uv](https://docs.astral.sh/uv/) (după instalare deschizi o fereastră nouă de terminal, ca să fie văzut noul
+PATH), clonezi sau descarci repo-ul, apoi dublu-click pe `START_AICI.bat`:
 prima pornire pregătește Python 3.12 și pachetele (circa 155 MB, plus circa 21 MB pentru Python dacă lipsește; de
 obicei 2–10 minute) și deschide aplicația în browser, doar local. Dintr-o clonă, totul rămâne în folderul repo-ului
 (`.venv`, `.python`, `.uv-cache`, datele în `data/`, toate ignorate de git). Primul ecran e „Început rapid”: moneda
